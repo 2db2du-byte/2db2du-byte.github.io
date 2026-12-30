@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I turned an old HP with 3 GB of RAM into the server that runs my house | Rabbid Raccoon</title><meta name="description" content="Debian 13 on an old Pentium desktop: ad blocking for the whole house, a family folder, nightly backups and an offline library. Plus everything that broke."><link rel="canonical" href="https://dev.to/rabbidraccoon/i-turned-an-old-hp-with-3-gb-of-ram-into-the-server-that-runs-my-house-4bi">
+<meta property="og:title" content="I turned an old HP with 3 GB of RAM into the server that runs my house | Rabbid Raccoon"><meta property="og:description" content="Debian 13 on an old Pentium desktop: ad blocking for the whole house, a family folder, nightly backups and an offline library. Plus everything that broke."><meta property="og:image" content="https://rabbidraccoon.com/img/rabbid-city.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png"><link rel="alternate" type="application/rss+xml" title="Rabbid Raccoon's blog" href="/feed.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head><body>
+<a class="skip" href="#main">Skip to the page</a><nav aria-label="Main"><div class="wrap"><a class="logo" href="/"><img src="/img/rabbid-avatar.jpg" alt="">Rabbid Raccoon</a><a class="n" href="/">Home</a><a class="n" href="/misfits/">Misfits</a><a class="n" href="/projects/">Projects</a><a class="n on" href="/blog/">Blog</a><a class="n" href="/fun/">Fun</a><a class="n" href="/wanderer/">Wanderer</a></div></nav>
+<main id="main" class="page"><div class="wrap narrow"><h1 style="font-size:clamp(30px,5vw,46px);line-height:1.15">I turned an old HP with 3 GB of RAM into the server that runs my house</h1><p class="num">December 30, 2026</p><article><p>I had an old HP desktop. Pentium E5700, 3 GB of RAM, two 500 GB hard drives. Too old for games, way too old for AI.</p>
+<p>It now runs my house. No screen, no keyboard, just a network cable.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Blocks ads for every device in the house.</strong> AdGuard Home does it, and the router sends everybody there.</li>
+<li><strong>Holds the family folder.</strong> Photos, videos, music and a drop box. My iPhone opens it straight from the Files app.</li>
+<li><strong>Watches my other machine.</strong> Uptime Kuma checks my apps, NetAlertX lists what's on the network, and ntfy sends the alerts.</li>
+<li><strong>Backs itself up every night</strong> to a second drive.</li>
+<li><strong>Is downloading its own library.</strong> Wikipedia, Khan Academy, medical references, repair guides: 56 collections, 395 GB. It started this morning.</li>
+</ul>
+<p>It runs Debian 13, and when it's doing nothing it uses about <strong>250 MB</strong> of memory.</p>
+<h2>The one hard rule</h2>
+<p>Nothing outside my house can reach it. No port forwarding, no tunnels. If I'm not home, I can't get in either, and that's how I want it.</p>
+<h2>What went wrong</h2>
+<p><strong>The ad blocker died on a restart.</strong> It had been set up to run from a download folder, and that folder got cleaned up later. Everything looked fine until the reboot. Now a restart is part of the test: if it doesn't come back by itself, it isn't finished.</p>
+<p><strong>Some apps can't run on it at all.</strong> One of them crashed on startup because the processor is missing instructions (SSE4.2) that newer number-crunching libraries expect. That app went back to my main PC.</p>
+<p><strong>The drive letters move around.</strong> What was <code>sdb</code> before a reboot can be <code>sdc</code> after. Mount drives by their ID, never by the letter, and look twice before you erase anything.</p>
+<p><strong>Old drives need a physical.</strong> Both of the old ones got a long self-test before I trusted them. Both passed. One still has a weird error count, so it only holds things I can download again.</p>
+<h2>Should you do it?</h2>
+<p>If you've got an old desktop in a closet, yes. Start with the ad blocker, because everybody in the house notices that one.</p>
+<p>I'm not a Linux wizard. Not long ago I didn't know what <code>sudo</code> did. I make the decisions, and Claude does most of the typing.</p>
+<p>More of my stuff: <strong>https://rabbidraccoon.com</strong></p></article><p style="margin-top:44px"><a class="btn alt" href="/blog/">All posts</a><a class="btn alt" href="https://dev.to/rabbidraccoon/i-turned-an-old-hp-with-3-gb-of-ram-into-the-server-that-runs-my-house-4bi">Comment on dev.to</a></p></div></main>
+<footer><div class="wrap"><a href="https://github.com/2db2du-byte">GitHub</a> · <a href="https://huggingface.co/RabbidRaccoon">Hugging Face</a> · <a href="https://ollama.com/2db2du">Ollama</a> · <a href="https://bsky.app/profile/rabbid-raccoon.bsky.social">Bluesky</a> · <a href="https://x.com/IKAGTKAGRabbid">X</a> · <a href="https://www.tiktok.com/@rabbidsraccoons">TikTok</a> · <a href="https://dev.to/rabbidraccoon">dev.to</a> · <a href="https://discord.com/users/1083894691541553223">Discord</a> · <a href="mailto:hello@rabbidraccoon.com">hello@rabbidraccoon.com</a><br><br>Made by Rabbid Raccoon &amp; <a href="https://claude.com/claude-code">Claude</a>. The Misfits are made-up characters, and their pictures are AI-made.</div></footer></body></html>

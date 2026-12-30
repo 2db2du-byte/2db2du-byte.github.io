@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero GPU, zero dollars: a Linux rookie&#x27;s crew of free AIs | Rabbid Raccoon</title><meta name="description" content="How a raccoon in sunglasses (me) ended up running a Rick and Morty themed AI crew, a voice butler and a private search engine - all free, all on one CPU-only laptop."><link rel="canonical" href="https://dev.to/rabbidraccoon/zero-gpu-zero-dollars-a-linux-rookies-crew-of-free-ais-2nne">
+<meta property="og:title" content="Zero GPU, zero dollars: a Linux rookie&#x27;s crew of free AIs | Rabbid Raccoon"><meta property="og:description" content="How a raccoon in sunglasses (me) ended up running a Rick and Morty themed AI crew, a voice butler and a private search engine - all free, all on one CPU-only laptop."><meta property="og:image" content="https://rabbidraccoon.com/img/rabbid-city.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png"><link rel="alternate" type="application/rss+xml" title="Rabbid Raccoon's blog" href="/feed.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head><body>
+<a class="skip" href="#main">Skip to the page</a><nav aria-label="Main"><div class="wrap"><a class="logo" href="/"><img src="/img/rabbid-avatar.jpg" alt="">Rabbid Raccoon</a><a class="n" href="/">Home</a><a class="n" href="/misfits/">Misfits</a><a class="n" href="/projects/">Projects</a><a class="n on" href="/blog/">Blog</a><a class="n" href="/fun/">Fun</a><a class="n" href="/wanderer/">Wanderer</a></div></nav>
+<main id="main" class="page"><div class="wrap narrow"><h1 style="font-size:clamp(30px,5vw,46px);line-height:1.15">Zero GPU, zero dollars: a Linux rookie&#x27;s crew of free AIs</h1><p class="num">October 7, 2026</p><article><blockquote>
+<p><strong>Update, Oct 2026:</strong> I have since moved up to my own Ubuntu rig with an <strong>RTX 5060</strong>. Everything in this post still works with no graphics card at all. New motto: <strong>One GPU. Zero dollars. Zero excuses.</strong> 🦝</p>
+</blockquote>
+<p>A few weeks ago I couldn't have told you what <code>sudo</code> does.</p>
+<p>Today my laptop runs a whole crew of AI agents. They babysit my backups, my home lab and my gadgets, and report back every day, in character. One of them is Rick Sanchez. One of them is a British butler who swears like George Carlin. None of them cost a dime, and the laptop doesn't even have a graphics card.</p>
+<p>I'm not a programmer. I built all of this by describing what I wanted to <a href="https://claude.com/claude-code">Claude</a>, testing it, complaining, and testing it again. This post is what I learned, for anyone else who's starting from zero.</p>
+<h2>The house rules</h2>
+<p>Everything I build follows four rules:</p>
+<ol>
+<li><strong>If it ain't free, skip it.</strong> Free and open source first, every time.</li>
+<li><strong>Local beats cloud.</strong> Private, self-hosted, works when the internet doesn't.</li>
+<li><strong>Prototype first.</strong> Test wild ideas on cheap, spare hardware before building them for real.</li>
+<li><strong>Nothing starts at boot unless I say so.</strong> My laptop, my rules.</li>
+</ol>
+<p>Rule 1 sounds limiting. It turned out to be the most creative constraint I've ever had.</p>
+<h2>The setup: no graphics card</h2>
+<p>My main machine is a regular laptop with 15 GB of RAM and <strong>no GPU</strong>. Everyone online says you need a big graphics card for AI. You don't, as long as you pick the right tools:</p>
+<ul>
+<li><strong><a href="https://omarchy.org">Omarchy</a></strong> (Arch Linux + Hyprland) as the operating system.</li>
+<li><strong><a href="https://ollama.com">Ollama</a></strong> to run small AI models on the CPU: Qwen3, Llama 3.2, Gemma 3, Mistral. The 3-8 billion parameter ones are the sweet spot - slow-ish, but they work.</li>
+<li>A <strong>"brain switch"</strong> (<a href="https://github.com/BerriAI/litellm">LiteLLM</a>) that sends requests to the <strong>free tiers</strong> of Groq, Gemini, Mistral, OpenRouter and Cloudflare when I'm online, and falls back to the local models when I'm not. One address, many brains. It even worked out which free service is fast for which job: my coding agent went from 1-3 minutes per step to about 4 seconds once I put Mistral's Codestral first.</li>
+</ul>
+<p>I keep the full list of models I actually use in a <a href="https://huggingface.co/collections/RabbidRaccoon/free-ais-on-a-laptop-with-no-gpu">Hugging Face collection</a>.</p>
+<h2>The crew</h2>
+<p>The fun part. Each crew member is a scheduled job in <a href="https://n8n.io">n8n</a> that gathers facts, asks an AI to write a short report in character, and drops it into my daily notes (sometimes out loud):</p>
+<ul>
+<li><strong>Rick</strong> gives the morning briefing (PG - kids use this computer).</li>
+<li><strong>Birdperson</strong> guards the backups.</li>
+<li><strong>Beth</strong> checks the home lab apps.</li>
+<li><strong>Morty</strong> reminds me about my Linux lessons, which is fitting.</li>
+<li><strong>Mr. Poopybutthole</strong> keeps my GitHub and Hugging Face looking good. Ooo-wee.</li>
+</ul>
+<p>They all live on <strong>Mission Control</strong>, a Rick and Morty themed dashboard that also launches my apps and searches an offline library (Wikipedia, medical encyclopedias, repair guides) when the internet's out.</p>
+<h2>Joshua, the voice butler</h2>
+<p>My favorite thing I've built. Joshua listens all the time but stays silent until he hears his name. Then he answers out loud in a British accent with the manners of Jeeves and the mouth of George Carlin. Hearing is fully offline (<a href="https://alphacephei.com/vosk/">Vosk</a>), the voice is <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, and the brain is a free model.</p>
+<p>My lesson from Joshua: <strong>keep the AI honest.</strong> Early versions "opened apps" that they never actually opened. Now there's a list of real actions checked <em>before</em> the AI gets a say, so he can't pretend.</p>
+<h2>Sharing it</h2>
+<p>Everything is public, free and MIT licensed:</p>
+<ul>
+<li>🧪 <strong>Try it right now:</strong> <a href="https://huggingface.co/spaces/RabbidRaccoon/ask-rick">Ask Rick</a> - a PG Rick whose AI brain runs inside <em>your</em> browser. No server, no account.</li>
+<li>🦙 <strong>Run them yourself:</strong> <code>ollama run 2db2du/rick</code> or <code>ollama run 2db2du/joshua</code> (<a href="https://ollama.com/2db2du">on Ollama</a>) - no GPU needed.</li>
+<li>🐙 <strong>The code:</strong> <a href="https://github.com/2db2du-byte">github.com/2db2du-byte</a></li>
+<li>🤗 <strong>The whole setup + every model I run:</strong> <a href="https://huggingface.co/spaces/RabbidRaccoon/rabbids-lab">Rabbid's Lab</a> and <a href="https://huggingface.co/collections/RabbidRaccoon/free-ais-on-a-laptop-with-no-gpu">the collection</a></li>
+<li>🌐 <strong>Homepage:</strong> <a href="https://rabbidraccoon.com">2db2du-byte.github.io</a></li>
+<li>🦋 <strong>Say hi:</strong> <a href="https://bsky.app/profile/rabbid-raccoon.bsky.social">@rabbid-raccoon.bsky.social</a></li>
+</ul>
+<p>Before anything goes public, a script builds cleaned copies of my projects and scans them for personal info (names, drive serials, home paths, keys). If it finds anything, it refuses to publish. Beginners: build that safety net <em>first</em>.</p>
+<h2>What I'd tell another beginner</h2>
+<ul>
+<li><strong>You don't need a GPU to start.</strong> Small models on a CPU are slow but real.</li>
+<li><strong>Describe what you want in plain words.</strong> AI coding tools are good at turning "I want a butler that only talks when I say his name" into working code.</li>
+<li><strong>Test everything.</strong> "It should work" and "it works" are different sentences.</li>
+<li><strong>Make it fun.</strong> I learn more from a burping Rick than from any tutorial.</li>
+</ul>
+<p>Next up: actually finishing Unit 1 of my Linux course. Morty keeps reminding me.</p>
+<p>One GPU. Zero dollars. Zero excuses.</p>
+<p><em>- Rabbid Raccoon 🦝</em></p></article><p style="margin-top:44px"><a class="btn alt" href="/blog/">All posts</a><a class="btn alt" href="https://dev.to/rabbidraccoon/zero-gpu-zero-dollars-a-linux-rookies-crew-of-free-ais-2nne">Comment on dev.to</a></p></div></main>
+<footer><div class="wrap"><a href="https://github.com/2db2du-byte">GitHub</a> · <a href="https://huggingface.co/RabbidRaccoon">Hugging Face</a> · <a href="https://ollama.com/2db2du">Ollama</a> · <a href="https://bsky.app/profile/rabbid-raccoon.bsky.social">Bluesky</a> · <a href="https://x.com/IKAGTKAGRabbid">X</a> · <a href="https://www.tiktok.com/@rabbidsraccoons">TikTok</a> · <a href="https://dev.to/rabbidraccoon">dev.to</a> · <a href="https://discord.com/users/1083894691541553223">Discord</a> · <a href="mailto:hello@rabbidraccoon.com">hello@rabbidraccoon.com</a><br><br>Made by Rabbid Raccoon &amp; <a href="https://claude.com/claude-code">Claude</a>. The Misfits are made-up characters, and their pictures are AI-made.</div></footer></body></html>

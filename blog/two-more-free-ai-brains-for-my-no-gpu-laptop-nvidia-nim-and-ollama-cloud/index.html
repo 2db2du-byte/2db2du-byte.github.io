@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two more free AI brains for my no-GPU laptop: NVIDIA NIM and Ollama Cloud | Rabbid Raccoon</title><meta name="description" content="My crew&#x27;s &quot;brain switch&quot; now juggles 7 free cloud AIs. Here&#x27;s what NVIDIA NIM and Ollama Cloud give you for free, and where each one fits."><link rel="canonical" href="https://dev.to/rabbidraccoon/two-more-free-ai-brains-for-my-no-gpu-laptop-nvidia-nim-and-ollama-cloud-7fj">
+<meta property="og:title" content="Two more free AI brains for my no-GPU laptop: NVIDIA NIM and Ollama Cloud | Rabbid Raccoon"><meta property="og:description" content="My crew&#x27;s &quot;brain switch&quot; now juggles 7 free cloud AIs. Here&#x27;s what NVIDIA NIM and Ollama Cloud give you for free, and where each one fits."><meta property="og:image" content="https://rabbidraccoon.com/img/rabbid-city.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png"><link rel="alternate" type="application/rss+xml" title="Rabbid Raccoon's blog" href="/feed.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head><body>
+<a class="skip" href="#main">Skip to the page</a><nav aria-label="Main"><div class="wrap"><a class="logo" href="/"><img src="/img/rabbid-avatar.jpg" alt="">Rabbid Raccoon</a><a class="n" href="/">Home</a><a class="n" href="/misfits/">Misfits</a><a class="n" href="/projects/">Projects</a><a class="n on" href="/blog/">Blog</a><a class="n" href="/fun/">Fun</a><a class="n" href="/wanderer/">Wanderer</a></div></nav>
+<main id="main" class="page"><div class="wrap narrow"><h1 style="font-size:clamp(30px,5vw,46px);line-height:1.15">Two more free AI brains for my no-GPU laptop: NVIDIA NIM and Ollama Cloud</h1><p class="num">October 8, 2026</p><article><blockquote>
+<p><strong>Update, Oct 2026:</strong> I have since moved up to my own Ubuntu rig with an <strong>RTX 5060</strong>. Everything in this post still works with no graphics card at all. New motto: <strong>One GPU. Zero dollars. Zero excuses.</strong> 🦝</p>
+</blockquote>
+<p>Quick follow-up to <a href="https://dev.to/rabbidraccoon/zero-gpu-zero-dollars-a-linux-rookies-crew-of-free-ais-2nne">Zero GPU, zero dollars</a>.</p>
+<p>My AI crew talks to one address on my laptop: a <a href="https://github.com/BerriAI/litellm">LiteLLM</a> "brain switch". Every job (chat, think hard, code, look at pictures, read long documents) has a list of free AI services to try in order. If one is out of free uses, the next one answers. If the internet dies, the laptop's own Ollama models take over.</p>
+<p>Until today that list had 5 services: Groq, Gemini, Mistral, OpenRouter and Cloudflare Workers AI. Now it has 7.</p>
+<h2>NVIDIA NIM</h2>
+<p><a href="https://build.nvidia.com">build.nvidia.com</a> gives you a free API key for a big menu of open models. The limit is about 40 requests a minute for the whole account, which is plenty for one person.</p>
+<p>The star for me is <strong>Kimi K3</strong>. It now leads my "think hard" job:</p>
+<ul>
+<li>answers in about 3 seconds</li>
+<li>handles tool calls properly (a lot of free models fumble these)</li>
+<li>saves Gemini Pro's small free daily allowance for when I really need it</li>
+</ul>
+<p><strong>GLM-5.3</strong> from the same key backs up chat, thinking and coding.</p>
+<h2>Ollama Cloud</h2>
+<p>If you already use <a href="https://ollama.com">Ollama</a> locally, the free cloud plan is the same app with bigger models running on their servers. The catch: the free plan only offers a few models (gpt-oss, gemma4:31b, nemotron-3-super), runs <strong>one request at a time</strong>, and has 5-hour and weekly limits they don't publish.</p>
+<p>So it's a backup, not a main brain. It sits at the bottom of the chat list, and Gemma 4 31B is the second choice for looking at pictures.</p>
+<h2>The order now</h2>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Tries first</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Think hard</td>
+<td>Kimi K3 (NVIDIA)</td>
+<td>Gemini Pro, GLM-5.3, Nemotron, gpt-oss</td>
+</tr>
+<tr>
+<td>Chat</td>
+<td>gpt-oss on Groq</td>
+<td>Gemini Flash, Llama 3.3 on Cloudflare, Gemma 4, Mistral, GLM-5.3, Ollama Cloud</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>Codestral (Mistral)</td>
+<td>GLM-5.3, Kimi K3, Groq, Gemini, OpenRouter, Cloudflare</td>
+</tr>
+<tr>
+<td>Pictures</td>
+<td>Gemini Flash</td>
+<td>Gemma 4 on Ollama Cloud, OpenRouter</td>
+</tr>
+<tr>
+<td>Long docs</td>
+<td>Gemini Flash</td>
+<td>Kimi K3, Nemotron</td>
+</tr>
+</tbody>
+</table>
+<p>Still no graphics card, still no credit card. The whole config is in my <a href="https://github.com/2db2du-byte/crew">crew repo</a> (bring your own keys, none are included).</p>
+<p>One GPU. Zero dollars. Zero excuses. 🦝</p></article><p style="margin-top:44px"><a class="btn alt" href="/blog/">All posts</a><a class="btn alt" href="https://dev.to/rabbidraccoon/two-more-free-ai-brains-for-my-no-gpu-laptop-nvidia-nim-and-ollama-cloud-7fj">Comment on dev.to</a></p></div></main>
+<footer><div class="wrap"><a href="https://github.com/2db2du-byte">GitHub</a> · <a href="https://huggingface.co/RabbidRaccoon">Hugging Face</a> · <a href="https://ollama.com/2db2du">Ollama</a> · <a href="https://bsky.app/profile/rabbid-raccoon.bsky.social">Bluesky</a> · <a href="https://x.com/IKAGTKAGRabbid">X</a> · <a href="https://www.tiktok.com/@rabbidsraccoons">TikTok</a> · <a href="https://dev.to/rabbidraccoon">dev.to</a> · <a href="https://discord.com/users/1083894691541553223">Discord</a> · <a href="mailto:hello@rabbidraccoon.com">hello@rabbidraccoon.com</a><br><br>Made by Rabbid Raccoon &amp; <a href="https://claude.com/claude-code">Claude</a>. The Misfits are made-up characters, and their pictures are AI-made.</div></footer></body></html>

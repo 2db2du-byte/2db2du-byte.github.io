@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I built a free, offline live translator for Discord voice (and anything else my speakers play) | Rabbid Raccoon</title><meta name="description" content="English subtitles for whatever your PC is playing, ~100 languages, plus a reply bar that answers back in their language. Whisper + Argos, no cloud, nothing recorded."><link rel="canonical" href="https://dev.to/rabbidraccoon/i-built-a-free-offline-live-translator-for-discord-voice-and-anything-else-my-speakers-play-44kl">
+<meta property="og:title" content="I built a free, offline live translator for Discord voice (and anything else my speakers play) | Rabbid Raccoon"><meta property="og:description" content="English subtitles for whatever your PC is playing, ~100 languages, plus a reply bar that answers back in their language. Whisper + Argos, no cloud, nothing recorded."><meta property="og:image" content="https://rabbidraccoon.com/img/rabbid-city.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png"><link rel="alternate" type="application/rss+xml" title="Rabbid Raccoon's blog" href="/feed.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head><body>
+<a class="skip" href="#main">Skip to the page</a><nav aria-label="Main"><div class="wrap"><a class="logo" href="/"><img src="/img/rabbid-avatar.jpg" alt="">Rabbid Raccoon</a><a class="n" href="/">Home</a><a class="n" href="/misfits/">Misfits</a><a class="n" href="/projects/">Projects</a><a class="n on" href="/blog/">Blog</a><a class="n" href="/fun/">Fun</a><a class="n" href="/wanderer/">Wanderer</a></div></nav>
+<main id="main" class="page"><div class="wrap narrow"><h1 style="font-size:clamp(30px,5vw,46px);line-height:1.15">I built a free, offline live translator for Discord voice (and anything else my speakers play)</h1><p class="num">November 25, 2026</p><article><p>My Discord game alliance is mostly Italian, with some French thrown in. I speak English. Voice chat was a wall of confident noise, and "translate this" bots only work on text.</p>
+<p>So I built <strong>Live Translator</strong>: a little window that shows <strong>English subtitles for whatever my speakers are playing</strong>. Discord voice, a game, a YouTube video, it doesn't care. If my PC can hear it, I can read it.</p>
+<pre><code class="language-plaintext">[Italian 99%] Hi guys, it's 9pm and we're attacking the city. Take all the troops and don't forget the shields.
+</code></pre>
+<h2>The rules I built it under</h2>
+<p>My house rules: <strong>if it ain't free, skip it</strong>, <strong>local beats cloud</strong>, and <strong>nothing runs at boot unless I say so</strong>. So:</p>
+<ul>
+<li>No account, no API key, no subscription.</li>
+<li>Runs entirely on my PC. Nothing is recorded or saved.</li>
+<li>You start it when you want it, and close the window to stop it.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>PipeWire</strong> grabs the speaker output (<code>pw-record</code> on the sink monitor), so it hears <em>other people</em>, not my mic.</li>
+<li>Chunks of speech go to <strong>Whisper "medium"</strong> via faster-whisper with <code>task=translate</code>, which goes straight from ~100 languages to English, auto-detecting the language.</li>
+<li>A plain <strong>GTK window</strong> shows the lines, about 1–2 seconds behind on a GPU.</li>
+</ol>
+<p>Whisper has a famous habit of hallucinating "Thanks for watching!" over silence and music, so there's a filter for the classic phantom lines.</p>
+<h2>Talking back</h2>
+<p>Reading is half of it. At the bottom there's a <strong>reply bar</strong>: type English (or hit 🎤 Speak and say it) and it translates into <strong>whatever language it last heard</strong>, then copies it to the clipboard. Click Discord, Ctrl+V, Enter. Done.</p>
+<p>That side uses <strong>Argos Translate</strong> models (49 languages) running directly on CTranslate2. I installed <code>argostranslate</code> with <code>--no-deps</code> and only use its tokenizers, so it never drags in PyTorch.</p>
+<h2>The GPU thing</h2>
+<p>My RTX 5060 has 8 GB, and my local AI butler already camps on about 7 of it. The translator tries the GPU, gets told "out of memory", and <strong>quietly falls back to the CPU</strong>. It still passed a real-world test. On a free GPU, it's about 0.6 s per chunk.</p>
+<h2>Limits, honestly</h2>
+<ul>
+<li>It only translates <strong>into</strong> English when listening.</li>
+<li>Three people yelling at once = mush. Whisper is good, not psychic.</li>
+<li>Small reply languages are rough. The big ones (Italian, Spanish, French, German) are good.</li>
+</ul>
+<h2>Try it</h2>
+<p>Ubuntu/Debian with PipeWire:</p>
+<pre><code class="language-bash">git clone https://github.com/2db2du-byte/live-translator
+cd live-translator
+bash install.sh          # or --cpu if you have no NVIDIA card
+</code></pre>
+<p>MIT licensed. Made by me and Claude. Repo: <strong>https://github.com/2db2du-byte/live-translator</strong></p></article><p style="margin-top:44px"><a class="btn alt" href="/blog/">All posts</a><a class="btn alt" href="https://dev.to/rabbidraccoon/i-built-a-free-offline-live-translator-for-discord-voice-and-anything-else-my-speakers-play-44kl">Comment on dev.to</a></p></div></main>
+<footer><div class="wrap"><a href="https://github.com/2db2du-byte">GitHub</a> · <a href="https://huggingface.co/RabbidRaccoon">Hugging Face</a> · <a href="https://ollama.com/2db2du">Ollama</a> · <a href="https://bsky.app/profile/rabbid-raccoon.bsky.social">Bluesky</a> · <a href="https://x.com/IKAGTKAGRabbid">X</a> · <a href="https://www.tiktok.com/@rabbidsraccoons">TikTok</a> · <a href="https://dev.to/rabbidraccoon">dev.to</a> · <a href="https://discord.com/users/1083894691541553223">Discord</a> · <a href="mailto:hello@rabbidraccoon.com">hello@rabbidraccoon.com</a><br><br>Made by Rabbid Raccoon &amp; <a href="https://claude.com/claude-code">Claude</a>. The Misfits are made-up characters, and their pictures are AI-made.</div></footer></body></html>
