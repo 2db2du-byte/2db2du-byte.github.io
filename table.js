@@ -1,0 +1,20 @@
+(()=>{const $=i=>document.getElementById(i),N=Object.fromEntries(CREW),log=$('tlog'),go=$('tgo'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(r=>setTimeout(r,t));
+const API=location.hostname==='127.0.0.1'?'http://127.0.0.1:8766/table':'https://the-wanderer.2db2du.workers.dev/table';
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const QS=['Is a hot dog a sandwich?','Fix the old car or buy a new one?','Would you go to Mars and never come back?','Pineapple on pizza: yes or no?','Are aliens ignoring us on purpose?','Cats or dogs?','What should you do with $100?','Is it OK to nap at work?','Would robots make good bosses?','What is the best dinner under $10?','Who wins: a raccoon or a robot vacuum?','Early bird or night owl?'];
+let seat=[],busy=false,topic='',fight=[],last=[],cast=[];
+function seats(){$('seats').replaceChildren(...seat.map((s,k)=>{const a=document.createElement('div'),i=new Image(),b=document.createElement('b');a.className='s'+k;i.src=`/img/crew/${s}.jpg`;i.alt='';b.textContent=N[s];a.append(i,b);return a}));go.disabled=$('tmix').disabled=busy}
+// Ricky, the mad scientist, always has a seat. The other two are dealt.
+const deal=()=>{const old=seat.join();do seat=mix(['ricky',...mix(CREW.map(c=>c[0]).filter(s=>s!=='ricky')).slice(0,2)]);while([...seat].sort().join()===old.split(',').sort().join());seats()};
+function chips(){$('tchips').replaceChildren(...mix(QS).slice(0,4).map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>start(q);return b}))}
+function say(l){const d=document.createElement('div'),i=new Image(),t=document.createElement('div'),b=document.createElement('b');d.className='turn s'+cast.indexOf(l.who);i.src=`/img/crew/${l.who}.jpg`;i.alt='';b.textContent=N[l.who];t.append(b,document.createElement('br'),l.text);d.append(i,t);log.append(d);d.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}
+function note(t,c='msg it'){const d=document.createElement('div');d.className=c;d.textContent=t;log.append(d);d.scrollIntoView({block:'nearest'});return d}
+async function round(more){busy=true;go.disabled=true;$('tmore').hidden=true;const w=note(more?'They are not done…':'They are pulling up chairs…','msg it wait');
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({who:cast,question:topic,before:more?last:[]}),signal:AbortSignal.timeout(60000)}),j=await r.json();w.remove();
+  if(j.care)note(j.care,'msg it care');else if(j.lines){for(const l of j.lines){if(!N[l.who])continue;say(l);if(j.ok)fight.push(l);await wait(still?300:Math.min(3200,900+l.text.length*16))}if(j.ok){last=j.lines;$('tmore').hidden=false;$('tmore').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}}else note(j.error||"Something broke. Try again in a minute.")}
+ catch(e){w.remove();note("I couldn't get through. Try again in a minute.")}busy=false;seats()}
+function start(q){q=q.trim();if(!q||busy)return;log.replaceChildren();$('tmore').hidden=true;topic=q;fight=[];last=[];cast=[...seat];$('tq').value='';const h=document.createElement('h2');h.textContent='“'+q+'”';log.append(h);const c=careFor(q)||(HEAVY.test(q)?KIND:'');if(c){note(c,'msg it care');return}round(false)}
+$('tform').onsubmit=e=>{e.preventDefault();start($('tq').value)};$('tmix').onclick=()=>{if(!busy)deal()};$('tagain').onclick=()=>{if(!busy)round(true)};
+$('tnew').onclick=()=>{if(busy)return;deal();chips();$('tq').focus({preventScroll:true});$('seats').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};
+$('tcopy').onclick=async e=>{const b=e.target,t=`“${topic}”\n\n${fight.map(l=>N[l.who]+': '+l.text).join('\n\n')}\n\nMake them argue: https://rabbidraccoon.com/table/`;try{await navigator.clipboard.writeText(t);b.textContent='✅ Copied. Paste it anywhere.'}catch(_){b.textContent="Couldn't copy it"}setTimeout(()=>b.textContent='📋 Copy the fight',2500)};
+deal();chips()})();
