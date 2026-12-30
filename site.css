@@ -40,3 +40,4 @@ footer{margin-top:80px;padding:32px 0 48px;border-top:1px solid var(--line);colo
 footer a{display:inline-block;padding:4px 6px}
 @media(max-width:700px){.two{grid-template-columns:1fr}.mem{grid-template-columns:repeat(4,1fr)}nav .logo{width:100%}nav a.n{padding:8px 10px}.crew{grid-template-columns:1fr 1fr;gap:12px}.crew div{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.mailaddr{font-size:clamp(21px,5.6vw,40px);font-weight:700;color:var(--neon);overflow-wrap:anywhere;margin-bottom:12px}
