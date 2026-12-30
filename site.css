@@ -41,3 +41,9 @@ footer a{display:inline-block;padding:4px 6px}
 @media(max-width:700px){.two{grid-template-columns:1fr}.mem{grid-template-columns:repeat(4,1fr)}nav .logo{width:100%}nav a.n{padding:8px 10px}.crew{grid-template-columns:1fr 1fr;gap:12px}.crew div{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .mailaddr{font-size:clamp(21px,5.6vw,40px);font-weight:700;color:var(--neon);overflow-wrap:anywhere;margin-bottom:12px}
+.who{margin-top:44px;background:linear-gradient(140deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,40px)}
+.whotop{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center}.whotop img{width:100%;height:auto;border-radius:24px;border:2px solid var(--neon);box-shadow:0 0 30px rgba(57,255,20,.3);transform:rotate(-3deg)}.whotop h2{margin:0 0 6px}
+.big{font-size:clamp(24px,3.6vw,36px);line-height:1.2;font-weight:700;color:var(--pink);margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}.facts div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--muted);font-size:16px;line-height:1.35}.facts b{display:block;font-size:40px;line-height:1.1;color:var(--neon)}
+.rule{font-size:clamp(20px,3vw,28px);font-weight:700;margin:28px 0 0;text-align:center}.rule span{color:var(--neon)}
+@media(max-width:760px){.whotop{grid-template-columns:1fr}.whotop img{max-width:210px}.facts{grid-template-columns:1fr 1fr}}
