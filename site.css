@@ -56,3 +56,11 @@ footer a{display:inline-block;padding:4px 6px}
 .ask form{display:flex;gap:10px;flex-wrap:wrap}.ask input{flex:1 1 240px;min-width:0;font:500 18px "Space Grotesk",sans-serif;background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:13px 16px}.ask .btn{margin:0}.btn:disabled{opacity:.5;cursor:wait}.fine{font-size:15px;color:var(--muted);margin:14px 0 0}
 .disc{background:#2b2205;border:2px solid #ffd500;border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.5;color:#fff3c4}.disc b{color:#ffd500;font-size:18px;display:block}
 .msg.care{border:2px solid #ffd500;font-size:19px;max-width:100%}
+.gwrap{position:relative;margin:18px 0;border:2px solid var(--line);border-radius:22px;overflow:hidden;background:#05050d;scroll-margin-top:80px}#globe{height:min(74vh,720px);border-radius:0;background:#05050d;touch-action:pan-y;cursor:grab}
+#gtip{position:absolute;max-width:220px;background:#000;border:1px solid var(--pink);border-radius:10px;padding:8px 12px;font-weight:700;pointer-events:none}#gtip[hidden],#gcard[hidden]{display:none}
+.gcard{position:absolute;right:16px;top:16px;width:min(400px,44%);max-height:calc(100% - 32px);overflow-y:auto;background:rgba(17,15,34,.96);border:2px solid var(--pink);border-radius:18px;padding:18px 20px}.gcard h2{font-size:23px;margin:6px 0 10px}.gcard p{margin:0 0 12px}.gcard .btn{padding:11px 16px;font-size:16px}#gnote{white-space:pre-wrap;font-size:16px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.gbtns .btn{padding:12px 18px;font-size:17px}.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.glist button{font:500 16px/1.4 "Space Grotesk",sans-serif;text-align:left;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-left:6px solid;border-radius:14px;padding:14px 16px;cursor:pointer}.glist b{color:var(--text);font-size:18px}.glist button:hover{background:var(--panel-2)}
+#gfind{width:100%;font:500 19px "Space Grotesk",sans-serif;background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+@media(max-width:900px){#globe{height:58vh}.gcard{position:static;width:auto;max-height:none;border-width:2px 0 0;border-radius:0}}
+[hidden]{display:none!important}
+@media(max-width:900px){#globe{height:min(58vh,112vw)}}
